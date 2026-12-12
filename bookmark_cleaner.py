@@ -23,13 +23,13 @@ Options:
 
 AI Providers (set via environment variables):
     - OpenAI: OPENAI_API_KEY (model: OPENAI_MODEL,
-             default: gpt-5.4-nano)
+             default: gpt-6-luna)
     - Anthropic: ANTHROPIC_API_KEY (model: ANTHROPIC_MODEL,
-                 default: claude-haiku-4-5)
+                 default: claude-haiku-5-5)
     - Gemini: GEMINI_API_KEY or GOOGLE_API_KEY (model: GEMINI_MODEL,
-             default: gemini-3.1-flash-lite-preview)
+             default: gemini-3.5-flash-lite)
     - OpenRouter: OPENROUTER_API_KEY (model: OPENROUTER_MODEL,
-                default: openai/gpt-5.4-nano)
+                default: openai/gpt-6-luna)
 
 Output:
     - <backup>_YYYYMMDD_HHMMSS.html   — original file, untouched
@@ -373,31 +373,31 @@ def _get_ai_provider() -> Optional[tuple[str, str, str]]:
         return (
             "openai",
             os.getenv("OPENAI_API_KEY"),
-            os.getenv("OPENAI_MODEL", "gpt-5.4-nano"),
+            os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         )
     if Anthropic and os.getenv("ANTHROPIC_API_KEY"):
         return (
             "anthropic",
             os.getenv("ANTHROPIC_API_KEY"),
-            os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5"),
+            os.getenv("ANTHROPIC_MODEL", "claude-haiku-5-5"),
         )
     if genai and (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")):
         return (
             "gemini",
             os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"),
-            os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview"),
+            os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         )
     if OpenRouter and os.getenv("OPENROUTER_API_KEY"):
         return (
             "openrouter",
             os.getenv("OPENROUTER_API_KEY"),
-            os.getenv("OPENROUTER_MODEL", "openai/gpt-5.4-nano"),
+            os.getenv("OPENROUTER_MODEL", "openai/gpt-6-luna"),
         )
     return None
 
 
 def _ai_display_name() -> str:
-    """Return short display name of configured AI model, e.g. 'gpt-5.4-nano'.
+    """Return short display name of configured AI model, e.g. 'gpt-6-luna'.
 
     Falls back to 'AI' when no provider is configured.
     """
@@ -459,13 +459,13 @@ def build_ai_folder_structure(
 
     Supports multiple AI providers via environment variables:
     - OpenAI: OPENAI_API_KEY (model: OPENAI_MODEL,
-             default: gpt-5.4-nano)
+             default: gpt-6-luna)
     - Anthropic: ANTHROPIC_API_KEY (model: ANTHROPIC_MODEL,
-                 default: claude-haiku-4-5)
+                 default: claude-haiku-5-5)
     - Gemini: GEMINI_API_KEY or GOOGLE_API_KEY (model: GEMINI_MODEL,
-             default: gemini-3.1-flash-lite-preview)
+             default: gemini-3.5-flash-lite)
     - OpenRouter: OPENROUTER_API_KEY (model: OPENROUTER_MODEL,
-                default: openai/gpt-5.4-nano)
+                default: openai/gpt-6-luna)
 
     Falls back to rule-based assignment if no API key is set
     or the API call fails.

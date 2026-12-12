@@ -6,10 +6,10 @@ The tool supports four optional AI providers for smart folder assignment. Provid
 
 | Provider   | Env var(s)                          | Model env var      | Default model                  |
 | ---------- | ----------------------------------- | ------------------ | ------------------------------ |
-| OpenAI     | `OPENAI_API_KEY`                    | `OPENAI_MODEL`     | `gpt-5.4-nano`                 |
-| Anthropic  | `ANTHROPIC_API_KEY`                 | `ANTHROPIC_MODEL`  | `claude-haiku-4-5`             |
-| Gemini     | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `GEMINI_MODEL`   | `gemini-3.1-flash-lite-preview`|
-| OpenRouter | `OPENROUTER_API_KEY`                | `OPENROUTER_MODEL` | `openai/gpt-5.4-nano`          |
+| OpenAI     | `OPENAI_API_KEY`                    | `OPENAI_MODEL`     | `gpt-6-luna`                   |
+| Anthropic  | `ANTHROPIC_API_KEY`                 | `ANTHROPIC_MODEL`  | `claude-haiku-5-5`             |
+| Gemini     | `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) | `GEMINI_MODEL`   | `gemini-3.5-flash-lite`        |
+| OpenRouter | `OPENROUTER_API_KEY`                | `OPENROUTER_MODEL` | `openai/gpt-6-luna`            |
 
 ## Key functions
 

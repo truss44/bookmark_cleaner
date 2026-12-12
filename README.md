@@ -56,35 +56,35 @@ The script uses AI to intelligently assign your bookmarks to folders. Choose one
 
    ```
    OPENAI_API_KEY=sk-proj-...
-   OPENAI_MODEL=gpt-5.4-nano
+   OPENAI_MODEL=gpt-6-luna
    ```
 
    **Option 2: Anthropic/Claude**
 
    ```
    ANTHROPIC_API_KEY=sk-ant-...
-   ANTHROPIC_MODEL=claude-haiku-4-5
+   ANTHROPIC_MODEL=claude-haiku-5-5
    ```
 
    **Option 3: Google Gemini**
 
    ```
    GEMINI_API_KEY=AIza...
-   GEMINI_MODEL=gemini-3.1-flash-lite-preview
+   GEMINI_MODEL=gemini-3.5-flash-lite
    ```
 
    **Option 4: OpenRouter**
 
    ```
    OPENROUTER_API_KEY=sk-or-...
-   OPENROUTER_MODEL=openai/gpt-5.4-nano
+   OPENROUTER_MODEL=openai/gpt-6-luna
    ```
 
    Configuration details:
-   - **OpenAI**: Model defaults to `gpt-5.4-nano`. You can use any OpenAI model such as `gpt-4o`, `gpt-4o-mini`, `o1-mini`, etc.
-   - **Anthropic**: Model defaults to `claude-haiku-4-5`. You can use any Claude model.
-   - **Gemini**: Model defaults to `gemini-3.1-flash-lite-preview`. You can also use `GOOGLE_API_KEY` as an alternative to `GEMINI_API_KEY`.
-   - **OpenRouter**: Model defaults to `openai/gpt-5.4-nano`. OpenRouter provides access to hundreds of models from various providers via a single API. See [openrouter.ai/models](https://openrouter.ai/models) for available models.
+   - **OpenAI**: Model defaults to `gpt-6-luna`. You can use any OpenAI model such as `gpt-6.2-sol`, `gpt-6.1-terra`, etc.
+   - **Anthropic**: Model defaults to `claude-haiku-5-5`. You can use any Claude model.
+   - **Gemini**: Model defaults to `gemini-3.5-flash-lite`. You can also use `GOOGLE_API_KEY` as an alternative to `GEMINI_API_KEY`.
+   - **OpenRouter**: Model defaults to `openai/gpt-6-luna`. OpenRouter provides access to hundreds of models from various providers via a single API. See [openrouter.ai/models](https://openrouter.ai/models) for available models.
 
 3. The run scripts (`run.ps1` / `run.sh`) will automatically install the appropriate AI SDK based on which API key you configure, and the Python script will load `.env` automatically via `python-dotenv`.
 
@@ -313,10 +313,10 @@ After URL checking is complete, all surviving unfoldered bookmarks are sent to t
 
 The script automatically detects which AI provider you've configured (OpenAI, Anthropic, Gemini, or OpenRouter) and uses the appropriate API. Default models:
 
-- OpenAI: `gpt-5.4-nano`
-- Anthropic: `claude-haiku-4-5`
-- Gemini: `gemini-3.1-flash-lite-preview`
-- OpenRouter: `openai/gpt-5.4-nano` (access to hundreds of models via one API)
+- OpenAI: `gpt-6-luna`
+- Anthropic: `claude-haiku-5-5`
+- Gemini: `gemini-3.5-flash-lite`
+- OpenRouter: `openai/gpt-6-luna` (access to hundreds of models via one API)
 
 The AI creates folders and subfolders appropriate to what it sees — for example:
 
