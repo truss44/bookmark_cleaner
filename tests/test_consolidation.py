@@ -64,7 +64,7 @@ class TestCollectSingletonFolders:
         mixed = _folder("Mixed", _bm("Alone"), sub)
         root = _folder("__root__", mixed)
         # "Mixed" has 2 children, not a singleton
-        # "Sub" has 1 child — IS a singleton
+        # "Sub" has 1 child - IS a singleton
         results = collect_singleton_folders(root)
         assert len(results) == 1
         _, sf, _ = results[0]
@@ -72,7 +72,7 @@ class TestCollectSingletonFolders:
 
     def test_does_not_flag_root(self):
         root = _folder("__root__", _bm("Only"))
-        # root has 1 child (a bookmark directly) — root itself must not appear
+        # root has 1 child (a bookmark directly) - root itself must not appear
         results = collect_singleton_folders(root)
         assert results == []
 
@@ -269,7 +269,7 @@ class TestConsolidateSingletonFolders:
         assert result == 2
 
     def test_convergence_guard_prevents_infinite_loop(self):
-        # Only one bookmark, no other folders — must terminate
+        # Only one bookmark, no other folders - must terminate
         bm = _bm("Lone Wolf", "http://xyzzy-unique-no-match.test")
         singleton = _folder("Only", bm)
         root = _folder("__root__", singleton)
@@ -458,7 +458,7 @@ class TestConsolidateSingletonFoldersEdgeCases:
         assert "OnlyPython" not in folder_names
 
     def test_multipass_chain_resolved(self):
-        """Moving a bookmark creates another singleton — second pass resolves it."""
+        """Moving a bookmark creates another singleton - second pass resolves it."""
         bm_a = _bm("Python A", "http://python.org/a")
         bm_b = _bm("Python B", "http://python.org/b")
         # Two singletons, after first pass one might create a new singleton scenario

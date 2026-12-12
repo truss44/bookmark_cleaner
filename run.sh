@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run.sh — Setup and run the Edge Favorites Cleaner
+# run.sh - Setup and run the Edge Favorites Cleaner
 # Usage: ./run.sh [arguments to pass to bookmark_cleaner.py]
 # Example: ./run.sh favorites_4_18_26.html --threads 10 --timeout 15
 
@@ -50,7 +50,7 @@ source "$VENV_DIR/bin/activate"
 
 # ── Install/upgrade dependencies ──────────────────────────────────────────
 echo "Installing dependencies..."
-# Note: pip self-upgrade is skipped — it can fail inside a venv on newer Python versions
+# Note: pip self-upgrade is skipped - it can fail inside a venv on newer Python versions
 pip install requests python-dotenv --quiet
 
 # Install AI provider SDKs if their API keys are set

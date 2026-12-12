@@ -39,7 +39,7 @@ Python formatting uses **black** / **ruff** (line-length 79, configured in `pypr
 
 ## Release
 
-Versioning is automated via **semantic-release** (config in `pyproject.toml`), reading the version from `package.json`. Releases trigger on pushes to `main` (`.github/workflows/release.yml`). Use Conventional Commits — semantic-release parses them to determine bump type.
+Versioning is automated via **semantic-release** (config in `pyproject.toml`), reading the version from `package.json`. Releases trigger on pushes to `main` (`.github/workflows/release.yml`). Use Conventional Commits - semantic-release parses them to determine bump type.
 
 ## Git Hooks
 

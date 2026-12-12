@@ -1,22 +1,22 @@
 # Microsoft Edge Favorites Cleaner & Organizer
 
-A Python command-line tool that parses your exported Edge favorites, removes dead links, and automatically organizes unfoldered bookmarks into topic-based folders — producing a clean HTML file ready to import back into Edge.
+A Python command-line tool that parses your exported Edge favorites, removes dead links, and automatically organizes unfoldered bookmarks into topic-based folders - producing a clean HTML file ready to import back into Edge.
 
 ---
 
 ## Features
 
-- **Auto-export from browser** — if no HTML file is present, the tool automatically finds and exports bookmarks from Edge, Chrome, or Brave — no manual export step required
-- **Duplicate removal** — detects bookmarks sharing the same URL and prompts before removing; use `--delete-duplicates` to skip the prompt
-- **Automatic backup** — timestamped copy of the original is always created before any changes
-- **Dead link removal** — checks every URL concurrently; removes 404s, 410s, and unreachable sites
-- **Smart organization** — loose (unfoldered) bookmarks are matched against topic rules and moved into relevant folders and subfolders
-- **Similar folder merging** — AI identifies folders covering the same topic (e.g. "Health", "Health Sites" → "Health & Fitness") and merges them automatically
-- **Lone folder merging** — folders with only one bookmark are detected and that bookmark is moved to the most relevant existing folder; empty folders are deleted
-- **Alphabetical sorting** — all folders and bookmarks are sorted alphabetically after organization (folders first, then bookmarks)
-- **Edge-compatible output** — writes standard Netscape Bookmark HTML that Edge imports natively
-- **Detailed logging** — per-URL results written to a log file for review
-- **Dry-run mode** — preview all changes without writing any files
+- **Auto-export from browser** - if no HTML file is present, the tool automatically finds and exports bookmarks from Edge, Chrome, or Brave - no manual export step required
+- **Duplicate removal** - detects bookmarks sharing the same URL and prompts before removing; use `--delete-duplicates` to skip the prompt
+- **Automatic backup** - timestamped copy of the original is always created before any changes
+- **Dead link removal** - checks every URL concurrently; removes 404s, 410s, and unreachable sites
+- **Smart organization** - loose (unfoldered) bookmarks are matched against topic rules and moved into relevant folders and subfolders
+- **Similar folder merging** - AI identifies folders covering the same topic (e.g. "Health", "Health Sites" → "Health & Fitness") and merges them automatically
+- **Lone folder merging** - folders with only one bookmark are detected and that bookmark is moved to the most relevant existing folder; empty folders are deleted
+- **Alphabetical sorting** - all folders and bookmarks are sorted alphabetically after organization (folders first, then bookmarks)
+- **Edge-compatible output** - writes standard Netscape Bookmark HTML that Edge imports natively
+- **Detailed logging** - per-URL results written to a log file for review
+- **Dry-run mode** - preview all changes without writing any files
 
 ---
 
@@ -88,7 +88,7 @@ The script uses AI to intelligently assign your bookmarks to folders. Choose one
 
 3. The run scripts (`run.ps1` / `run.sh`) will automatically install the appropriate AI SDK based on which API key you configure, and the Python script will load `.env` automatically via `python-dotenv`.
 
-> If no API key is found, the script falls back to built-in keyword-based folder rules automatically — no crash, no interruption.
+> If no API key is found, the script falls back to built-in keyword-based folder rules automatically - no crash, no interruption.
 
 ### Code Formatting
 
@@ -194,7 +194,7 @@ python bookmark_cleaner.py <input_file> [options]
 python bookmark_cleaner.py favorites.html
 ```
 
-**Slower or throttled connections** — reduce threads and increase timeout:
+**Slower or throttled connections** - reduce threads and increase timeout:
 
 ```bash
 python bookmark_cleaner.py favorites.html --threads 10 --timeout 20
@@ -253,7 +253,7 @@ If you run the script without specifying an input file and no `.html` file is pr
 | Google Chrome  | Standard user data directory (Windows / macOS / Linux) |
 | Brave          | Standard user data directory (Windows / macOS / Linux) |
 
-**Single browser found:** The bookmarks are exported automatically and the script continues — no prompt needed.
+**Single browser found:** The bookmarks are exported automatically and the script continues - no prompt needed.
 
 **Multiple browsers found:** A numbered list is shown; select which browser to use (or enter a custom path).
 
@@ -291,7 +291,7 @@ If you prefer to export manually (or use a non-Chromium browser):
 
 The script uses concurrent HTTP requests to test each bookmark:
 
-1. Sends a `HEAD` request (lightweight — no body download)
+1. Sends a `HEAD` request (lightweight - no body download)
 2. If the server returns `405 Method Not Allowed` or `403 Forbidden`, falls back to a `GET` request
 3. If SSL certificate errors are encountered, retries with certificate verification disabled (common on older sites)
 4. Marks a bookmark as **dead** if the response code is `404` or `410`, or if the connection fails entirely (timeout, DNS failure, connection refused)
@@ -318,7 +318,7 @@ The script automatically detects which AI provider you've configured (OpenAI, An
 - Gemini: `gemini-3.5-flash-lite`
 - OpenRouter: `openai/gpt-6-luna` (access to hundreds of models via one API)
 
-The AI creates folders and subfolders appropriate to what it sees — for example:
+The AI creates folders and subfolders appropriate to what it sees - for example:
 
 - `Software Engineering/Frontend`
 - `Health & Fitness/Nutrition & Diet`
@@ -332,7 +332,7 @@ Because the model sees the whole collection at once, it can create folders that 
 
 ### Rule-Based Fallback
 
-If no API key is set (OpenAI, Anthropic, Gemini, or OpenRouter), the API call fails, or you pass `--no-ai`, the script falls back to a built-in keyword matcher. Each bookmark's title and URL are checked against a priority-ordered list of `(folder_path, [keywords])` rules — the first match wins.
+If no API key is set (OpenAI, Anthropic, Gemini, or OpenRouter), the API call fails, or you pass `--no-ai`, the script falls back to a built-in keyword matcher. Each bookmark's title and URL are checked against a priority-ordered list of `(folder_path, [keywords])` rules - the first match wins.
 
 You can customize these rules by editing the `TOPIC_RULES` list near the top of `bookmark_cleaner.py`:
 
@@ -370,7 +370,7 @@ The `.env` file (containing your API key) is never written to or modified by the
 
 For a collection of ~1,000 bookmarks with default settings (20 threads, 10s timeout):
 
-- **URL checking** takes roughly 3–8 minutes depending on network speed and how many sites are slow to respond
+- **URL checking** takes roughly 3-8 minutes depending on network speed and how many sites are slow to respond
 - **Organizing** is nearly instant
 
 Reduce `--threads` if you hit rate limits; increase `--timeout` if legitimate sites are being flagged as dead due to slow response times.
@@ -379,11 +379,11 @@ Reduce `--threads` if you hit rate limits; increase `--timeout` if legitimate si
 
 After all bookmarks are organized into folders, the script scans for lone folders (folders with only one bookmark). The lone bookmark is relocated to the most topically relevant existing folder (using AI or keyword rules), and the now-empty folder is deleted. This repeats for up to `--max-passes` passes (default: 15) or until no lone folders remain.
 
-The AI prompt also instructs the model to avoid creating lone folders in the first place — every folder should contain at least 2 bookmarks.
+The AI prompt also instructs the model to avoid creating lone folders in the first place - every folder should contain at least 2 bookmarks.
 
 ### Similar Folder Merging
 
-After lone-folder consolidation, the AI scans all top-level folder names and identifies groups that cover the same topic. For each group it picks the most descriptive existing name as canonical and merges the others into it — moving all bookmarks and recursively merging matching subfolders. Skipped when `--no-ai` is set.
+After lone-folder consolidation, the AI scans all top-level folder names and identifies groups that cover the same topic. For each group it picks the most descriptive existing name as canonical and merges the others into it - moving all bookmarks and recursively merging matching subfolders. Skipped when `--no-ai` is set.
 
 ### Cancelling a Run
 

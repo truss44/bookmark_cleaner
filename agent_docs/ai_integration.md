@@ -13,16 +13,16 @@ The tool supports four optional AI providers for smart folder assignment. Provid
 
 ## Key functions
 
-- `_get_ai_provider` (`bookmark_cleaner.py:370`) — returns `(provider, api_key, model)` or `None`.
-- `_call_ai` (`:410`) — dispatches to the correct SDK; returns raw text response.
-- `build_ai_folder_structure` (`:448`) — single batched call assigning all unfoldered bookmarks to folder paths.
-- `build_ai_subfolder_map` / `_build_ai_subfolder_maps_batch` (`:583`/`:668`) — subfolder assignment for existing folders.
-- `_ai_best_folders_for_bookmarks` (`:1472`) — picks best destination folder for lone-folder consolidation.
-- `_ai_suggest_folder_merges` (`:1634`) — identifies same-topic folders to merge.
+- `_get_ai_provider` (`bookmark_cleaner.py:370`) - returns `(provider, api_key, model)` or `None`.
+- `_call_ai` (`:410`) - dispatches to the correct SDK; returns raw text response.
+- `build_ai_folder_structure` (`:448`) - single batched call assigning all unfoldered bookmarks to folder paths.
+- `build_ai_subfolder_map` / `_build_ai_subfolder_maps_batch` (`:583`/`:668`) - subfolder assignment for existing folders.
+- `_ai_best_folders_for_bookmarks` (`:1472`) - picks best destination folder for lone-folder consolidation.
+- `_ai_suggest_folder_merges` (`:1634`) - identifies same-topic folders to merge.
 
 ## Fallback behavior
 
-If no API key is set, the API call fails, or `--no-ai` is passed, the tool falls back to the `TOPIC_RULES` keyword matcher (`_suggest_folder_path`, `:1266`). No crash — silent degradation.
+If no API key is set, the API call fails, or `--no-ai` is passed, the tool falls back to the `TOPIC_RULES` keyword matcher (`_suggest_folder_path`, `:1266`). No crash - silent degradation.
 
 ## Adding a new provider
 

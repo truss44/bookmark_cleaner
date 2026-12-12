@@ -32,9 +32,9 @@ AI Providers (set via environment variables):
                 default: openai/gpt-6-luna)
 
 Output:
-    - <backup>_YYYYMMDD_HHMMSS.html   — original file, untouched
-    - <output>.html                   — cleaned & reorganized bookmarks
-    - <log file>                      — per-URL results
+    - <backup>_YYYYMMDD_HHMMSS.html   - original file, untouched
+    - <output>.html                   - cleaned & reorganized bookmarks
+    - <log file>                      - per-URL results
 
 Edge Import:
     Open Edge → Settings → Import browser data → Import from other browsers
@@ -161,7 +161,7 @@ class BookmarkParser(HTMLParser):
         attr_dict = dict(attrs)
 
         if tag == "DL":
-            # start of a new subfolder level — push a placeholder
+            # start of a new subfolder level - push a placeholder
             if self._stack and self._stack[-1].children:
                 last = self._stack[-1].children[-1]
                 if isinstance(last, Folder):
@@ -259,7 +259,7 @@ def is_url_alive(url: str, timeout: int = 10) -> tuple[bool, str]:
     """
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
-        return True, "non-http scheme — skipped"
+        return True, "non-http scheme - skipped"
 
     session = _make_session()
     try:
@@ -275,7 +275,7 @@ def is_url_alive(url: str, timeout: int = 10) -> tuple[bool, str]:
         alive = resp.status_code not in DEAD_STATUS_CODES
         return alive, f"HTTP {resp.status_code}"
     except requests.exceptions.SSLError:
-        # Some old sites have bad certs — retry without verification
+        # Some old sites have bad certs - retry without verification
         try:
             resp = session.head(
                 url, timeout=timeout, allow_redirects=True, verify=False
@@ -362,7 +362,7 @@ def check_all_bookmarks(
     print(flush=True)  # newline after progress bar finishes
 
 
-# Organizer — AI-based folder assignment via OpenAI, Anthropic,
+# Organizer - AI-based folder assignment via OpenAI, Anthropic,
 # Gemini, or OpenRouter
 # ---------------------------------------------------------------------------
 
@@ -474,7 +474,7 @@ def build_ai_folder_structure(
     if prov is None:
         print(
             "  WARNING: No AI API key set (OPENAI_API_KEY, "
-            "ANTHROPIC_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY) — "
+            "ANTHROPIC_API_KEY, GEMINI_API_KEY, or OPENROUTER_API_KEY) - "
             "falling back to rule-based organizer."
         )
         return {}
@@ -492,11 +492,11 @@ def build_ai_folder_structure(
 Existing folders already in the bookmark collection:
 {json.dumps(existing_folders, ensure_ascii=False)}
 
-Decision rule — reuse vs. create:
-  Score how well each group of bookmarks matches an existing folder (1–10):
-    8–10  Strong, specific match (folder name directly describes the topic)
+Decision rule - reuse vs. create:
+  Score how well each group of bookmarks matches an existing folder (1-10):
+    8-10  Strong, specific match (folder name directly describes the topic)
           → Reuse the existing folder.
-    1–7   Weak or generic match (existing folder is vague, broad, or only
+    1-7   Weak or generic match (existing folder is vague, broad, or only
           loosely related)
           → Create a NEW, more specific folder or sub-folder instead.
 
@@ -504,7 +504,7 @@ Guidance:
 - DEFAULT to creating a new folder when in doubt. Specificity beats reuse.
 - You MAY nest sub-folders up to 3 levels deep using "/" as a separator
   (e.g. "Technology/DevOps/CI-CD").
-- Do NOT go beyond 3 levels — deeper nesting creates too many lone
+- Do NOT go beyond 3 levels - deeper nesting creates too many lone
   bookmarks and makes navigation harder.
 - Never force bookmarks into a vague existing folder just to avoid
   creating a new one.
@@ -519,12 +519,12 @@ Your task:
 1. Analyse all bookmarks and decide on the best set of top-level folders
    and sub-folders (up to 3 levels deep) that would logically group them.
    Folder names MUST be broad topic or category names (e.g. "React",
-   "DevOps", "Crypto", "Fitness") — NEVER use a bookmark's own title,
+   "DevOps", "Crypto", "Fitness") - NEVER use a bookmark's own title,
    a package/library name, a website name, or a place name as a folder
    name unless it represents a whole category of related content.
    Avoid generic names like "Miscellaneous", "Other", "Misc", or any
    variation of "Unsorted" other than the exact name below.
-   The ONLY permitted catch-all folder name is "Unsorted Bookmarks" —
+   The ONLY permitted catch-all folder name is "Unsorted Bookmarks" -
    use it only for items that genuinely defy categorisation, and NEVER
    create sub-folders under it. Do NOT invent names like
    "Unsorted Places & Websites", "Unsorted Links", or similar.
@@ -575,7 +575,7 @@ Bookmarks:
         model_name = _ai_display_name()
         print(
             f"  WARNING: {model_name} folder assignment failed "
-            f"({exc}) — falling back to rule-based organizer."
+            f"({exc}) - falling back to rule-based organizer."
         )
         return {}
 
@@ -621,7 +621,7 @@ def build_ai_subfolder_map(
         "3. Only create a sub-folder if AT LEAST 2 bookmarks belong to it.\n"
         "4. If a bookmark fits better staying directly in "
         f"'{folder_name}', return exactly '{folder_name}' for it.\n"
-        "5. Do NOT invent sub-folders for singletons — group with the "
+        "5. Do NOT invent sub-folders for singletons - group with the "
         "closest match or keep at the parent level.\n"
         "6. Return ONLY a valid JSON object mapping each numeric id "
         "(as a string key) to the sub-folder name string.\n"
@@ -1540,7 +1540,7 @@ def consolidate_lone_folders(
     while pass_num < max_passes:
         if stop_event and stop_event.is_set():
             print(
-                "\n  Interrupted — stopping after current pass.",
+                "\n  Interrupted - stopping after current pass.",
                 flush=True,
             )
             break
@@ -1780,7 +1780,7 @@ def flatten_hollow_folders(node: Folder) -> int:
         ]
         if direct_bookmarks:
             continue
-        # hollow — pull all bookmarks from immediate subfolders up
+        # hollow - pull all bookmarks from immediate subfolders up
         for sub in list(child.children):
             if not isinstance(sub, Folder):
                 continue
@@ -2072,7 +2072,7 @@ def main():
             print("Please specify the input file path.", file=sys.stderr)
             sys.exit(1)
         else:
-            # No HTML file — try to find a browser Bookmarks JSON
+            # No HTML file - try to find a browser Bookmarks JSON
             browsers = find_browser_bookmark_files()
 
             if len(browsers) == 0:
@@ -2117,7 +2117,7 @@ def main():
                 last = len(browsers) + 1
                 print(f"  {last}. Enter a custom file path")
                 raw = (
-                    input(f"Select [1–{last}] (default 1): ").strip()
+                    input(f"Select [1-{last}] (default 1): ").strip()
                     or "1"
                 )
                 try:
@@ -2154,13 +2154,13 @@ def main():
                     print("ERROR: Invalid selection.", file=sys.stderr)
                     sys.exit(1)
 
-    # ── Ctrl+C / Escape handler — clean exit without traceback ────────────
+    # ── Ctrl+C / Escape handler - clean exit without traceback ────────────
     stop_event = threading.Event()
 
     def _handle_interrupt(sig, frame):
         if not stop_event.is_set():
             print(
-                "\n\n  Interrupted — finishing in-flight requests "
+                "\n\n  Interrupted - finishing in-flight requests "
                 "and exiting cleanly …",
                 flush=True,
             )
@@ -2193,7 +2193,7 @@ def main():
                         if ch == "\x1b":
                             if not event.is_set():
                                 print(
-                                    "\n\n  Escape pressed — finishing "
+                                    "\n\n  Escape pressed - finishing "
                                     "in-flight requests and exiting "
                                     "cleanly …",
                                     flush=True,
@@ -2229,7 +2229,7 @@ def main():
                         if ch == "\x1b":
                             if not event.is_set():
                                 print(
-                                    "\n\n  Escape pressed — finishing "
+                                    "\n\n  Escape pressed - finishing "
                                     "in-flight requests and exiting "
                                     "cleanly …",
                                     flush=True,
@@ -2248,7 +2248,7 @@ def main():
     )
     escape_thread.start()
 
-    # Restore terminal on exit — daemon threads are killed abruptly so
+    # Restore terminal on exit - daemon threads are killed abruptly so
     # the thread's finally block is not guaranteed to run.
     if sys.platform != "win32":
         import atexit
@@ -2329,7 +2329,7 @@ def main():
         )
 
         if stop_event.is_set():
-            print("\n  Interrupted — saving results for checked bookmarks.")
+            print("\n  Interrupted - saving results for checked bookmarks.")
             unchecked = [bm for bm in all_bookmarks if bm.alive is None]
             if unchecked:
                 print(f"  {len(unchecked)} unchecked bookmarks will be kept.")
@@ -2379,7 +2379,7 @@ def main():
                     f"  Removed {len(removed_dupes)} duplicate bookmark(s)."
                 )
             else:
-                print("  Skipped — duplicates kept.")
+                print("  Skipped - duplicates kept.")
     else:
         print("\nNo duplicate bookmarks found.")
 
