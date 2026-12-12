@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.3.8 (2026-12-12)
+
+### Bug Fixes
+
+- **ai**: Update default models to current versions
+  ([`c59b0a8`](https://github.com/truss44/bookmark_cleaner/commit/c59b0a80cfd161df307db5a98c204cdc887f98c2))
+
+### Chores
+
+- **deps**: Bump pnpm to 12.26.0
+  ([`eee6aec`](https://github.com/truss44/bookmark_cleaner/commit/eee6aec6124e0f7046678485639263893aa744ac))
+
+
 ## v1.3.7 (2026-11-24)
 
 ### Bug Fixes
