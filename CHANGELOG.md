@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.3.9 (2026-12-12)
+
+### Bug Fixes
+
+- **style**: Remove em and en dashes across the codebase
+  ([`1cbb486`](https://github.com/truss44/bookmark_cleaner/commit/1cbb48659e4cfbc7cde87b490147bd9ca3276c57))
+
+
 ## v1.3.8 (2026-12-12)
 
 ### Bug Fixes
