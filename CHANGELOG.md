@@ -2,6 +2,20 @@
 
 <!-- version list -->
 
+## v1.3.10 (2026-12-22)
+
+### Bug Fixes
+
+- **deps**: Override semver to >=7.8.6 (GHSA-rfgr-cjwv-66j6)
+  ([#13](https://github.com/truss44/bookmark_cleaner/pull/13),
+  [`5d2a9ae`](https://github.com/truss44/bookmark_cleaner/commit/5d2a9aefd7a7aba42b8b929f8113da5cad278b55))
+
+### Documentation
+
+- **env**: Match .env.example model defaults to the code
+  ([`ed5b829`](https://github.com/truss44/bookmark_cleaner/commit/ed5b8298d53914da3f6d93d5c77579d043285ca5))
+
+
 ## v1.3.9 (2026-12-12)
 
 ### Bug Fixes
