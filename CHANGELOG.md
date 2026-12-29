@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v1.3.11 (2026-12-29)
+
+### Bug Fixes
+
+- **deps**: Override es-toolkit to >=1.53.1 (GHSA-mc5p-3gj7-h877)
+  ([#14](https://github.com/truss44/bookmark_cleaner/pull/14),
+  [`8e95e17`](https://github.com/truss44/bookmark_cleaner/commit/8e95e17e5e1b04fd616b24e2878f8a7c1898c0b9))
+
+
 ## v1.3.10 (2026-12-22)
 
 ### Bug Fixes
